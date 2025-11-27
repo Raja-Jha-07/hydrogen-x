@@ -1,0 +1,73 @@
+# Node
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Angular / build output
+dist/
+/out-tsc/
+.angular/
+.cache/
+/tmp/
+
+# Logs
+logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# TypeScript
+*.tsbuildinfo
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+*.suo
+*.ntvs*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+
+# Maven wrapper files
+.mvn/
+
+# Built application files
+build/
+coverage/
+
+# Misc
+.DS_Store
+npm-debug.log
+.pnpm-debug.log
+
+# Ignore frontend-specific generated folders
+angular-frontend/dist/
+angular-frontend/.angular/
+
+# Ignore backend build artifacts
+backend/target/
+
+# Ignore IDE workspace files
+.vscode/
+.idea/
+
+# Ignore local npm debug and lock backups
+package-lock.json.tmp
+
+# End of .gitignore

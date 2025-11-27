@@ -1,0 +1,180 @@
+<div class="signup-container">
+  <!-- Success Message -->
+  <div class="alert alert-success" *ngIf="showSuccess">
+    <i class="icon-check"></i>
+    {{ successMessage }}
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-error" *ngIf="showError">
+    <i class="icon-error"></i>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Main Form -->
+  <div class="form-wrapper">
+    <div class="form-header">
+      <h1>Welcome to Hydrogen X</h1>
+      <p>Create your account to get started</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          formControlName="username"
+          placeholder="Choose a unique username"
+          [class.is-invalid]="isFieldInvalid('username')"
+        >
+        <span class="error-message" *ngIf="isFieldInvalid('username')">
+          {{ getFieldError('username') }}
+        </span>
+        <small class="helper-text">3+ characters, letters and numbers only</small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="your@email.com"
+          [class.is-invalid]="isFieldInvalid('email')"
+        >
+        <span class="error-message" *ngIf="isFieldInvalid('email')">
+          {{ getFieldError('email') }}
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.is-invalid]="isFieldInvalid('password')"
+        >
+        <span class="error-message" *ngIf="isFieldInvalid('password')">
+          {{ getFieldError('password') }}
+        </span>
+        <small class="helper-text">Minimum 6 characters</small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          placeholder="••••••••"
+          [class.is-invalid]="isFieldInvalid('confirmPassword') || (signupForm.get('confirmPassword')?.touched && signupForm.hasError('passwordMismatch'))"
+        >
+        <span class="error-message" *ngIf="signupForm.get('confirmPassword')?.touched && signupForm.hasError('passwordMismatch')">
+          Passwords do not match
+        </span>
+      </div>
+
+      <!-- Company Profile -->
+      <div class="form-group">
+        <label for="companyProfile">Company Profile</label>
+        <textarea
+          id="companyProfile"
+          formControlName="companyProfile"
+          placeholder="Tell us about your company"
+          rows="3"
+          [class.is-invalid]="isFieldInvalid('companyProfile')"
+        ></textarea>
+        <span class="error-message" *ngIf="isFieldInvalid('companyProfile')">
+          {{ getFieldError('companyProfile') }}
+        </span>
+      </div>
+
+      <!-- Website -->
+      <div class="form-group">
+        <label for="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          formControlName="website"
+          placeholder="https://example.com"
+          [class.is-invalid]="isFieldInvalid('website')"
+        >
+        <span class="error-message" *ngIf="isFieldInvalid('website')">
+          {{ getFieldError('website') }}
+        </span>
+      </div>
+
+      <!-- Brochure -->
+      <div class="form-group">
+        <label for="brochure">Brochure</label>
+        <textarea
+          id="brochure"
+          formControlName="brochure"
+          placeholder="Describe your products/services"
+          rows="3"
+          [class.is-invalid]="isFieldInvalid('brochure')"
+        ></textarea>
+        <span class="error-message" *ngIf="isFieldInvalid('brochure')">
+          {{ getFieldError('brochure') }}
+        </span>
+      </div>
+
+      <!-- Customer Care Contact -->
+      <div class="form-group">
+        <label for="customerCareContact">Customer Care Contact</label>
+        <input
+          type="tel"
+          id="customerCareContact"
+          formControlName="customerCareContact"
+          placeholder="10-digit phone number"
+          [class.is-invalid]="isFieldInvalid('customerCareContact')"
+        >
+        <span class="error-message" *ngIf="isFieldInvalid('customerCareContact')">
+          {{ getFieldError('customerCareContact') }}
+        </span>
+        <small class="helper-text">Minimum 10 digits</small>
+      </div>
+
+      <!-- Customer Type -->
+      <div class="form-group">
+        <label for="customerType">Customer Type</label>
+        <select
+          id="customerType"
+          formControlName="customerType"
+          [class.is-invalid]="isFieldInvalid('customerType')"
+        >
+          <option *ngFor="let type of customerTypes" [value]="type.value">
+            {{ type.label }}
+          </option>
+        </select>
+        <span class="error-message" *ngIf="isFieldInvalid('customerType')">
+          {{ getFieldError('customerType') }}
+        </span>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="loading || signupForm.invalid"
+      >
+        <span *ngIf="!loading">Sign Up</span>
+        <span *ngIf="loading">
+          <i class="spinner"></i> Creating Account...
+        </span>
+      </button>
+    </form>
+
+    <!-- Footer Link -->
+    <div class="form-footer">
+      <p>Already have an account? <a href="#login">Sign In</a></p>
+    </div>
+  </div>
+</div>
